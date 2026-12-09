@@ -6,10 +6,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: '20'}
+        with: {node-version: '20', cache: 'yarn'}
       - uses: actions/setup-java@v4
         with: {distribution: 'temurin', java-version: '17'}
-      - run: yarn install --frozen-lockfile || npm install
+      - run: corepack enable && yarn install
       - run: cd android && chmod +x gradlew && ./gradlew assembleRelease
       - uses: actions/upload-artifact@v4
         with: {name: XaraAI-APK, path: android/app/build/outputs/apk/release/*.apk}
